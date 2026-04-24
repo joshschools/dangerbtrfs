@@ -814,7 +814,7 @@ typedef struct _device_extension {
     LIST_ENTRY list_entry;
 } device_extension;
 
-void Win2BtrfsTraceSuperModernity(_In_ device_extension* Vcb);
+void trace_superblock_modernity(_In_ device_extension* Vcb);
 
 typedef struct {
     uint32_t type;

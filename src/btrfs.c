@@ -4622,7 +4622,7 @@ static NTSTATUS mount_vol(_In_ PDEVICE_OBJECT DeviceObject, _In_ PIRP Irp) {
         goto exit;
     }
 
-    Win2BtrfsTraceSuperModernity(Vcb);
+    trace_superblock_modernity(Vcb);
 
     if (!(Vcb->superblock.incompat_flags & BTRFS_INCOMPAT_FLAGS_METADATA_UUID))
         Vcb->superblock.metadata_uuid = Vcb->superblock.uuid;
