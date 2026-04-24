@@ -2,9 +2,11 @@
 
 This tree started as a clone of [maharmstone/btrfs](https://github.com/maharmstone/btrfs) (WinBtrfs). After setup below, **`origin`** is your GitHub fork (or new repo) and **`upstream`** is the original project.
 
+The maintained public fork for this line of work is **[joshschools/dangerbtrfs](https://github.com/joshschools/dangerbtrfs)**; substitute your own URL below if you fork again.
+
 ## 1. Create the GitHub repository
 
-1. On GitHub: **New repository** (e.g. `btrfs` or `winbtrfs-fork`).
+1. On GitHub: **New repository** (e.g. `dangerbtrfs` or `winbtrfs-fork`).
 2. Choose **public** (or private if you prefer).
 3. **Do not** add a README, `.gitignore`, or license (avoids merge noise). Create empty.
 

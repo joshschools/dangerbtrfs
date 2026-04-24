@@ -1,7 +1,7 @@
 WinBtrfs v1.9
 -------------
 
-> **Fork notice:** This repository is based on [WinBtrfs (maharmstone/btrfs)](https://github.com/maharmstone/btrfs). Upstream remains the canonical project; this fork adds a small set of changes (for example: Fedora MinGW DDK include path in CMake, `BTRFS_INCOMPAT_FLAGS_REMAP_TREE` for Linux uapi parity, optional `trace_superblock_modernity` diagnostics, and `scripts/test-signing/` for self-signed test builds). Pull security and filesystem fixes from upstream when possible. See [PUBLISHING.md](PUBLISHING.md) to push this fork to your own GitHub account.
+> **Fork:** [dangerbtrfs](https://github.com/joshschools/dangerbtrfs) — personal fork of [WinBtrfs / maharmstone/btrfs](https://github.com/maharmstone/btrfs). For signed, supported installs, use **upstream** releases unless you intend to build and sign drivers yourself. Details: [This fork (dangerbtrfs)](#this-fork-dangerbtrfs) below.
 
 WinBtrfs is a Windows driver for the next-generation Linux filesystem Btrfs.
 A reimplementation from scratch, it contains no code from the Linux kernel,
@@ -29,6 +29,60 @@ come up with anything nifty.
 
 See at the end of this document for copyright details of third-party code that's
 included here.
+
+This fork (dangerbtrfs)
+-----------------------
+
+This repository is **[dangerbtrfs](https://github.com/joshschools/dangerbtrfs)** — a fork of [maharmstone/btrfs](https://github.com/maharmstone/btrfs) (WinBtrfs). Treat **upstream** as the source of truth for behavior, security, and official signed binaries.
+
+### What is different here
+
+* **CMake:** extra include path for MinGW-w64 on Fedora-style layouts (`sys-root/mingw/include/ddk`) so `ntifs.h` / `mountmgr.h` resolve when cross-compiling.
+* **`btrfs.h`:** `BTRFS_INCOMPAT_FLAGS_REMAP_TREE` (`0x20000`) aligned with Linux `BTRFS_FEATURE_INCOMPAT_REMAP_TREE` (on-disk parity; mount whitelist still rejects unknown features).
+* **`src/superblock_modern.c`:** optional `trace_superblock_modernity()` — TRACE lines after a successful superblock incompat check (useful when debugging “modern” mkfs flags).
+* **`scripts/test-signing/`:** PowerShell + Linux helpers for **test-signed** (self-signed) driver workflows — development machines only; see that folder’s README.
+* **`PUBLISHING.md`:** notes on remotes (`upstream` vs `origin`), first push, and staying current with upstream.
+* **Root `.gitignore`:** build trees (`build-mingw/`, etc.) and local signing artifacts.
+
+### Who should use this fork
+
+* People **building from source**, experimenting with patches, or following along with fork-specific docs.
+* Everyone who only wants a **ready-made driver** should prefer **[WinBtrfs releases](https://github.com/maharmstone/btrfs/releases)** (signed) unless you fully control test signing on your own machines.
+
+### Clone and build
+
+1. **Submodules** (required — contains zlib and zstd vendored sources):
+
+   ```text
+   git clone --recursive https://github.com/joshschools/dangerbtrfs.git
+   ```
+
+   If you already cloned without submodules:
+
+   ```text
+   git submodule update --init --recursive
+   ```
+
+2. **Shallow clones:** if you plan to **`git push`** your own GitHub fork, either clone **without** `--depth 1` or run **`git fetch --unshallow upstream`** after adding `upstream`, otherwise the server can fail with `index-pack` / missing object errors.
+
+3. **Compile** — same as upstream: Visual Studio + WDK on Windows, or MinGW-w64 cross-compile on Linux using `mingw-amd64.cmake` / `mingw-x86.cmake` (see [Compilation](#compilation)). Cross-build output is typically under `build-mingw/` when using an out-of-tree build directory.
+
+### Installing *your* build (test signing)
+
+Upstream releases are **Microsoft-attestation–style signed** for normal use. Binaries you compile yourself are **not**, unless you run your own signing pipeline.
+
+For **self-signed / test mode** installs (watermark, dev machines only), follow **`scripts/test-signing/README.md`**: enable test signing, create a code-signing cert, sign `btrfs.sys` (and `btrfs.cat` if you install via INF with a catalog).
+
+### Staying current with upstream
+
+```text
+git fetch upstream
+git merge upstream/master
+# resolve conflicts if any, then:
+git push origin master
+```
+
+Use `upstream` for [maharmstone/btrfs](https://github.com/maharmstone/btrfs) and **`origin`** for [dangerbtrfs](https://github.com/joshschools/dangerbtrfs). First-time publish / remote setup: [PUBLISHING.md](PUBLISHING.md).
 
 Features
 --------
@@ -87,9 +141,11 @@ Todo
 Installation
 ------------
 
-To install the driver, [download and extract the latest release](https://github.com/maharmstone/btrfs/releases),
-right-click btrfs.inf, and choose Install. The driver is signed, so should work out
+**Official WinBtrfs:** [download and extract the latest release](https://github.com/maharmstone/btrfs/releases),
+right-click `btrfs.inf`, and choose Install. The driver is signed, so it should work out
 of the box on modern versions of Windows.
+
+**This fork:** there are no separate signed releases here by default. Install only binaries **you** built (and signed for test mode if applicable), using the same INF flow as upstream once `btrfs.sys` / catalog requirements are satisfied — see [This fork (dangerbtrfs)](#this-fork-dangerbtrfs) and `scripts/test-signing/`.
 
 If you using Windows 10 or 11 and have Secure Boot enabled, you may have to make a Registry
 change in order for the driver to be loaded - see [below](#secureboot). It's easier though
