@@ -138,6 +138,9 @@ To compile with GCC on Linux, you will need a cross-compiler set up, for either
 either `mingw-x86.cmake` or `mingw-amd64.cmake` as CMake toolchain files to
 generate your Makefile.
 
+For **self-signed / test signing** (development machines, Test Mode watermark), see
+`scripts/test-signing/README.md` and the PowerShell helpers there.
+
 Mappings
 --------
 
