@@ -163,7 +163,9 @@ if(MSVC)
     include_directories("$ENV{WindowsSdkDir}Include\\$ENV{WindowsSDKLibVersion}km")
     link_directories("$ENV{WindowsSdkDir}Lib\\$ENV{WindowsSDKLibVersion}km\\${MS_ARCH}")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND WIN32)
+    # MinGW-w64: some distros use usr/include/ddk (ReactOS layout), Fedora uses sys-root/mingw/include/ddk
     include_directories("${CMAKE_FIND_ROOT_PATH}/usr/include/ddk")
+    include_directories("${CMAKE_FIND_ROOT_PATH}/sys-root/mingw/include/ddk")
 endif()
 
 add_library(btrfs SHARED ${SRC_FILES})
