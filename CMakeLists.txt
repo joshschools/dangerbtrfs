@@ -83,6 +83,7 @@ set(SRC_FILES src/balance.c
     src/blake2b-ref.c
     src/boot.c
     src/btrfs.c
+    src/win2btrfs_modern.c
     src/cache.c
     src/calcthread.c
     src/compress.c

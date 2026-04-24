@@ -1,5 +1,11 @@
-WinBtrfs v1.9
--------------
+win2btrfs (fork of WinBtrfs v1.9)
+--------------------------------
+
+Community fork focused on tracking **modern on-disk BTRFS** (Linux uapi
+feature bits, btrfs-progs defaults such as block-group-tree) and clearer
+mount-time diagnostics. Upstream remains [maharmstone/btrfs](https://github.com/maharmstone/btrfs);
+this tree adds small parity and logging layers without changing the core driver
+design.
 
 WinBtrfs is a Windows driver for the next-generation Linux filesystem Btrfs.
 A reimplementation from scratch, it contains no code from the Linux kernel,
@@ -75,6 +81,7 @@ Features
 Todo
 ----
 
+* Remap tree (`BTRFS_FEATURE_INCOMPAT_REMAP_TREE`, btrfs-progs experimental / Linux 7.x track) — flag defined here; full IO path not implemented
 * Full fs-verity support (Linux 5.15)
 * Zoned support (Linux 5.11) (HM-SMR not supported on Windows?)
 * Defragmentation

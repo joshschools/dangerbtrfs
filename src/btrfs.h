@@ -129,6 +129,8 @@ static const uint64_t superblock_addrs[] = { 0x10000, 0x4000000, 0x4000000000, 0
 #define BTRFS_INCOMPAT_FLAGS_EXTENT_TREE_V2     0x2000
 #define BTRFS_INCOMPAT_FLAGS_RAID_STRIPE_TREE   0x4000
 #define BTRFS_INCOMPAT_FLAGS_SIMPLE_QUOTA       0x10000
+/* Linux uapi btrfs.h: BTRFS_FEATURE_INCOMPAT_REMAP_TREE — logical remap layer (in development, btrfs-progs 6.19+) */
+#define BTRFS_INCOMPAT_FLAGS_REMAP_TREE         0x20000
 
 #define BTRFS_SUPERBLOCK_FLAGS_SEEDING   0x100000000
 
