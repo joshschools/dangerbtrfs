@@ -1,6 +1,8 @@
 WinBtrfs v1.9
 -------------
 
+> **Fork notice:** This repository is based on [WinBtrfs (maharmstone/btrfs)](https://github.com/maharmstone/btrfs). Upstream remains the canonical project; this fork adds a small set of changes (for example: Fedora MinGW DDK include path in CMake, `BTRFS_INCOMPAT_FLAGS_REMAP_TREE` for Linux uapi parity, optional `trace_superblock_modernity` diagnostics, and `scripts/test-signing/` for self-signed test builds). Pull security and filesystem fixes from upstream when possible. See [PUBLISHING.md](PUBLISHING.md) to push this fork to your own GitHub account.
+
 WinBtrfs is a Windows driver for the next-generation Linux filesystem Btrfs.
 A reimplementation from scratch, it contains no code from the Linux kernel,
 and should work on any version from Windows XP onwards. It is also included

@@ -1,0 +1,31 @@
+# Local / cross-build outputs
+build-mingw/
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.ninja
+
+# MSVC / Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db*
+x64/
+Win32/
+Debug/
+Release/
+
+# Signed / packaged artifacts (optional)
+*.sys.signed
+*.pfx
+*.cer
+
+# OS / editor
+.DS_Store
+*~
+*.swp
+.idea/
